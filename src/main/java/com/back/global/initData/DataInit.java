@@ -1,8 +1,8 @@
 package com.back.global.initData;
 
 import com.back.boundedContext.member.entity.Member;
-import com.back.boundedContext.post.entity.Post;
 import com.back.boundedContext.member.service.MemberService;
+import com.back.boundedContext.post.entity.Post;
 import com.back.boundedContext.post.service.PostService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
@@ -64,7 +64,6 @@ public class DataInit {
         Post post5 = postService.write(user2Member, "제목5", "내용5");
         Post post6 = postService.write(user3Member, "제목6", "내용6");
     }
-
 
     @Transactional
     public void makeBasePostComments() {
