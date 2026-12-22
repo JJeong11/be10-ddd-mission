@@ -1,4 +1,4 @@
-package com.back.exception;
+package com.back.global.exception.jpa;
 
 import lombok.Getter;
 
