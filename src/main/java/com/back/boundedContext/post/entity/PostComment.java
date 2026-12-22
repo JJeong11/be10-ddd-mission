@@ -2,6 +2,7 @@ package com.back.boundedContext.post.entity;
 
 
 import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.post.domain.Post;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
