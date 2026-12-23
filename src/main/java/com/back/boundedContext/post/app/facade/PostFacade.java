@@ -4,8 +4,11 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.post.app.useCase.PostWriteUseCase;
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostMember;
+import com.back.boundedContext.post.out.PostMemberRepository;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.dto.RsData;
+import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +21,7 @@ public class PostFacade {
     private final PostRepository postRepository;
     private final PostWriteUseCase postWriteUseCase;
     private final MemberPolicy memberPolicy;
+    private final PostMemberRepository postMemberRepository;
 
     @Transactional(readOnly = true)
     public long count() {
@@ -44,4 +48,20 @@ public class PostFacade {
                         memberPolicy.getNeedToChangePasswordDays()
                 );
     }
+
+    @Transactional
+    public PostMember syncMember(MemberDto member) {
+        PostMember _member = new PostMember(
+                member.getUsername(),
+                "",
+                member.getNickname()
+        );
+
+        _member.setId(member.getId());
+        _member.setCreateDate(member.getCreateDate());
+        _member.setModifyDate(member.getModifyDate());
+
+        return postMemberRepository.save(_member);
+    }
+
 }
