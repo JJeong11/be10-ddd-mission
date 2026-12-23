@@ -17,10 +17,13 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 public class MemberEventListener {
     private final MemberFacade memberFacade;
 
+    // 큰 트랜잭션 안의 A트랜잭션 커밋 끝나고 다음
     @TransactionalEventListener(phase = AFTER_COMMIT)
-    @Transactional(propagation = REQUIRES_NEW)
+    @Transactional(propagation = REQUIRES_NEW) // B의 트린잭션 새로 열겟ㄷ겠
     public void handle(PostCreatedEvent event) {
         Member member = memberFacade.findById(event.getPost().getAuthorId()).get();
+
+//        if(true) throw new RuntimeException("테스트용 예외");
 
         member.increaseActivityScore(3);
     }

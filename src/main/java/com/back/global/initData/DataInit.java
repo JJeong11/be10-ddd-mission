@@ -11,6 +11,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.transaction.annotation.Transactional;
 
+
+// 서버 시작시 Service를 호출하는 초기 데이터 전용 실행 진입점
 @Configuration
 @Slf4j
 public class DataInit {
@@ -32,6 +34,14 @@ public class DataInit {
     public ApplicationRunner baseInitDataRunner() {
         return args -> {
             self.makeBaseMembers();
+
+//            //스레드 실패해도 서버 아죽
+//            new Thread(() -> {
+//                //initdata
+//                self.makeBasePosts();
+//                self.makeBasePostComments();
+//            }).start();
+
             self.makeBasePosts();
             self.makeBasePostComments();
         };
@@ -57,12 +67,12 @@ public class DataInit {
         Member user2Member = memberFacade.findByUsername("user2").get();
         Member user3Member = memberFacade.findByUsername("user3").get();
 
-        Post post1 = postFacade.write(user1Member, "제목1", "내용1");
-        Post post2 = postFacade.write(user1Member, "제목2", "내용2");
-        Post post3 = postFacade.write(user1Member, "제목3", "내용3");
-        Post post4 = postFacade.write(user2Member, "제목4", "내용4");
-        Post post5 = postFacade.write(user2Member, "제목5", "내용5");
-        Post post6 = postFacade.write(user3Member, "제목6", "내용6");
+        Post post1 = postFacade.write(user1Member, "제목1", "내용1").getData();
+        Post post2 = postFacade.write(user1Member, "제목2", "내용2").getData();
+        Post post3 = postFacade.write(user1Member, "제목3", "내용3").getData();
+        Post post4 = postFacade.write(user2Member, "제목4", "내용4").getData();
+        Post post5 = postFacade.write(user2Member, "제목5", "내용5").getData();
+        Post post6 = postFacade.write(user3Member, "제목6", "내용6").getData();
     }
 
     @Transactional
