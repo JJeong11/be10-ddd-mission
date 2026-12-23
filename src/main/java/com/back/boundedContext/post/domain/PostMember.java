@@ -6,13 +6,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import com.back.global.jpa.entity.BaseIdAndTimeManual;
 
 
 @Entity
 @Table(name="POST_MEMBER")
 @NoArgsConstructor
 @Getter
-public class PostMember extends BaseIdAndTime {
+public class PostMember extends BaseIdAndTimeManual  {
 
 
     @Column(unique = true)
