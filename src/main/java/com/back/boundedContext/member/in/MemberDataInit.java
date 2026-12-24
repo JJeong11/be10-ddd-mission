@@ -32,6 +32,8 @@ public class MemberDataInit {
         };
     }
 
+
+
     @Transactional
     public void makeBaseMembers() {
         if (memberFacade.count() > 0) return;
@@ -43,4 +45,6 @@ public class MemberDataInit {
         Member user2Member = memberFacade.join("user2", "1234", "유저2").getData();
         Member user3Member = memberFacade.join("user3", "1234", "유저3").getData();
     }
+
+
 }
