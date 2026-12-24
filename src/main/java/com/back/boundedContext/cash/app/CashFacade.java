@@ -10,6 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.back.boundedContext.cash.domain.Wallet;
 import com.back.boundedContext.cash.out.WalletRepository;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class CashFacade {
@@ -37,4 +39,15 @@ public class CashFacade {
 
         return walletRepository.save(wallet);
     }
+
+    @Transactional(readOnly = true)
+    public Optional<CashMember> findMemberByUsername(String username) {
+        return cashMemberRepository.findByUsername(username);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<Wallet> findWalletByHolder(CashMember holder) {
+        return walletRepository.findByHolder(holder);
+    }
+
 }
