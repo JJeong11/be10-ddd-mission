@@ -1,6 +1,6 @@
 package com.back.boundedContext.market.in;
 
-import com.back.boundedContext.market.facade.MarKetFacade;
+import com.back.boundedContext.market.facade.MarketFacade;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,7 +14,7 @@ import static org.springframework.transaction.event.TransactionPhase.AFTER_COMMI
 @RequiredArgsConstructor
 public class MarketEventListener {
 
-    private final MarKetFacade marKetFacade;
+    private final MarketFacade marKetFacade;
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)

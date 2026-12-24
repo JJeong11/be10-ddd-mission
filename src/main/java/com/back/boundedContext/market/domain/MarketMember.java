@@ -1,6 +1,5 @@
 package com.back.boundedContext.market.domain;
 
-import com.back.boundedContext.market.facade.MarketSyncMemberUseCase;
 import com.back.shared.member.domain.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
