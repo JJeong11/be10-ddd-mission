@@ -1,6 +1,7 @@
 package com.back.boundedContext.market.in;
 
-import com.back.boundedContext.market.facade.MarketFacade;
+import com.back.boundedContext.market.app.MarketFacade;
+import com.back.shared.market.event.MarketMemberCreatedEvent;
 import com.back.shared.member.event.MemberJoinedEvent;
 import com.back.shared.member.event.MemberModifiedEvent;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,6 +27,12 @@ public class MarketEventListener {
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberModifiedEvent event){
         marKetFacade.syncMember(event.getMember());
+    }
+
+    @TransactionalEventListener(phase = AFTER_COMMIT)
+    @Transactional(propagation = REQUIRES_NEW)
+    public void handle(MarketMemberCreatedEvent event){
+        marKetFacade.createCart(event.getMember());
     }
 
 }
