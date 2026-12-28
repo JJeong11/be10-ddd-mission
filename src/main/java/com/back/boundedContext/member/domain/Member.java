@@ -17,6 +17,17 @@ import com.back.shared.member.event.MemberModifiedEvent;
 @Getter
 public class Member extends SourceMember {
 
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
+    }
+
     public Member(String username, String password, String nickname) {
         super(username, password, nickname);
     }
@@ -28,7 +39,7 @@ public class Member extends SourceMember {
         setActivityScore(getActivityScore() + amount);
 
         publishEvent(
-                new MemberModifiedEvent(new MemberDto(this))
+                new MemberModifiedEvent(toDto())
         );
 
         return getActivityScore();

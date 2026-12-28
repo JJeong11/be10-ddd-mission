@@ -24,6 +24,20 @@ import static jakarta.persistence.FetchType.LAZY;
 @Getter
 public class Order extends BaseIdAndTime{
 
+    public OrderDto toDto() {
+        return new OrderDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                buyer.getId(),
+                buyer.getNickname(),
+                price,
+                salePrice,
+                requestPaymentDate,
+                paymentDate
+        );
+    }
+
     @ManyToOne(fetch = LAZY)
     private MarketMember buyer;
     private LocalDateTime cancelDate;
@@ -70,7 +84,7 @@ public class Order extends BaseIdAndTime{
 
         publishEvent(
                 new MarketOrderPaymentRequestedEvent(
-                        new OrderDto(this),
+                        toDto(),
                         pgPaymentAmount
                 )
         );

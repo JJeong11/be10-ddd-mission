@@ -1,5 +1,7 @@
 package com.back.boundedContext.cash.domain;
 
+import com.back.shared.cash.dto.CashMemberDto;
+
 
 
 import com.back.shared.member.domain.ReplicaMember;
@@ -15,6 +17,17 @@ import java.time.LocalDateTime;
 @Getter
 @NoArgsConstructor
 public class CashMember extends ReplicaMember {
+
+    public CashMemberDto toDto() {
+        return new CashMemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
+    }
     public CashMember(
             int id,
             LocalDateTime createDate,

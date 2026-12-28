@@ -1,5 +1,7 @@
 package com.back.boundedContext.cash.domain;
 
+import com.back.shared.cash.dto.WalletDto;
+
 import com.back.global.jpa.entity.BaseEntity;
 import com.back.global.jpa.entity.BaseManualIdAndTime;
 import jakarta.persistence.*;
@@ -17,6 +19,17 @@ import static jakarta.persistence.CascadeType.REMOVE;
 @NoArgsConstructor
 @Getter
 public class Wallet extends BaseManualIdAndTime {
+
+    public WalletDto toDto() {
+        return new WalletDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                holder.getId(),
+                holder.getNickname(),
+                balance
+        );
+    }
     @ManyToOne(fetch = FetchType.LAZY)
     private CashMember holder;
 

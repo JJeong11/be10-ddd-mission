@@ -1,5 +1,7 @@
 package com.back.boundedContext.market.domain;
 
+import com.back.shared.market.dto.MarketMemberDto;
+
 import com.back.shared.member.domain.ReplicaMember;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -12,6 +14,17 @@ import java.time.LocalDateTime;
 @Table(name = "MARKET_MEMBER")
 @Getter@NoArgsConstructor
 public class MarketMember extends ReplicaMember {
+
+    public MarketMemberDto toDto() {
+        return new MarketMemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
+    }
 
     public MarketMember(
             int id,
