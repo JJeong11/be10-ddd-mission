@@ -1,7 +1,9 @@
 package com.back.boundedContext.market.domain;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
 
+@Configuration
 public class MarketPolicy {
     public static double PRODUCT_PAYOUT_RATE;
 
